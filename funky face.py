@@ -11,7 +11,7 @@ class Face:
         self.size = radius
 
     def draw(self):
-        self.gohome()
+        self.goHome()
         pensize(3)
         speed(0)
         self.drawOutLine()
@@ -27,7 +27,7 @@ class Face:
 
         setheading(0)
 
-    def drawOutline(self):
+    def drawOutLine(self):
         penup()
 
         forward(self.size)
@@ -51,5 +51,30 @@ class Face:
         self.goHome()
 
     def drawMouth(self):
-        penup    
+        penup()
+
+        right(135)
+
+        forward(self.size/1.7)
+        left(90)
+        pendown()
+
+        circle(self.size/1.7,90)
+        self.goHome()
+
+    def drawNose(self):
+        if self.noseSize == 'large':
+            dot(self.size/2, "grey")
+        elif self.noseSize == 'small' :
+            dot(self.size/6, "grey")
+        else :
+            dot(self.size/4, "grey")
+        self.goHome()
+
+
+f1 = Face(0, 0)
+f1.draw()
+
+showturtle()
+done()
 
